@@ -156,14 +156,28 @@ function profiles(): MongoDB\Collection
     return $col;
 }
 
+
 function redis(): Redis
 {
     static $r = null;
+
     if (!$r) {
         $r = new Redis();
-        $r->connect(env('REDIS_HOST', '127.0.0.1'), (int)env('REDIS_PORT', '6379'), 2.0);
-        if ($pw = env('REDIS_PASSWORD')) $r->auth($pw);
+
+        $host = (string)env('REDIS_HOST', '127.0.0.1');
+        $port = (int)env('REDIS_PORT', '6379');
+
+        if (strtolower((string)env('REDIS_TLS', 'false')) === 'true') {
+            $host = 'tls://' . $host;
+        }
+
+        $r->connect($host, $port, 5.0);
+
+        if ($pw = env('REDIS_PASSWORD')) {
+            $r->auth($pw);
+        }
     }
+
     return $r;
 }
 
