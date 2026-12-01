@@ -130,20 +130,36 @@ function parse_profile(array $in, bool $required): array
 }
 
 /* ---------- connections ---------- */
+
 function db(): PDO
 {
     static $pdo = null;
+
     if (!$pdo) {
-        $dsn = sprintf('mysql:host=%s;port=%s;dbname=%s;charset=utf8mb4',
-            env('MYSQL_HOST', '127.0.0.1'), env('MYSQL_PORT', '3306'), env('MYSQL_DATABASE', 'authapp'));
-        $pdo = new PDO($dsn, env('MYSQL_USER'), env('MYSQL_PASSWORD'), [
-            PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
-            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-            PDO::ATTR_EMULATE_PREPARES   => false,
-        ]);
+        $dsn = sprintf(
+            'mysql:host=%s;port=%s;dbname=%s;charset=utf8mb4',
+            env('MYSQL_HOST', '127.0.0.1'),
+            env('MYSQL_PORT', '3306'),
+            env('MYSQL_DATABASE', 'authapp')
+        );
+
+        $pdo = new PDO(
+            $dsn,
+            env('MYSQL_USER'),
+            env('MYSQL_PASSWORD'),
+            [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                PDO::ATTR_EMULATE_PREPARES => false,
+                PDO::MYSQL_ATTR_SSL_CA => __DIR__ . '/../certs/isrgrootx1.pem',
+                PDO::MYSQL_ATTR_SSL_VERIFY_SERVER_CERT => true,
+            ]
+        );
     }
+
     return $pdo;
 }
+
 
 function profiles(): MongoDB\Collection
 {
