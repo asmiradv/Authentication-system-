@@ -1,0 +1,11 @@
+{
+  "name": "demo/authapp",
+  "description": "Registration, login and profile with PHP, MySQL, MongoDB and Redis",
+  "require": {
+    "php": ">=8.1",
+    "ext-pdo": "*",
+    "ext-redis": "*",
+    "mongodb/mongodb": "^2.0",
+    "phpmailer/phpmailer": "^6.9"
+  }
+}
